@@ -429,21 +429,43 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Mobile Controls Overlay */}
+        {/* Movement Controls */}
         {gameState === 'PLAYING' && (
-          <div className="absolute bottom-0 left-0 right-0 h-1/3 flex pointer-events-none">
-            <div 
-              className="flex-1 pointer-events-auto active:bg-black/5 transition-colors"
-              onPointerDown={() => gameRef.current.keys.left = true}
-              onPointerUp={() => gameRef.current.keys.left = false}
-              onPointerLeave={() => gameRef.current.keys.left = false}
-            />
-            <div 
-              className="flex-1 pointer-events-auto active:bg-black/5 transition-colors"
-              onPointerDown={() => gameRef.current.keys.right = true}
-              onPointerUp={() => gameRef.current.keys.right = false}
-              onPointerLeave={() => gameRef.current.keys.right = false}
-            />
+          <div className="absolute bottom-8 left-0 right-0 px-8 flex justify-between items-center pointer-events-none">
+            <button 
+              className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full border-4 border-white/40 flex items-center justify-center pointer-events-auto active:scale-90 active:bg-white/40 transition-all shadow-lg select-none"
+              onPointerDown={(e) => {
+                e.preventDefault();
+                gameRef.current.keys.left = true;
+              }}
+              onPointerUp={(e) => {
+                e.preventDefault();
+                gameRef.current.keys.left = false;
+              }}
+              onPointerLeave={(e) => {
+                e.preventDefault();
+                gameRef.current.keys.left = false;
+              }}
+            >
+              <ArrowLeft size={40} className="text-white" strokeWidth={3} />
+            </button>
+            <button 
+              className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full border-4 border-white/40 flex items-center justify-center pointer-events-auto active:scale-90 active:bg-white/40 transition-all shadow-lg select-none"
+              onPointerDown={(e) => {
+                e.preventDefault();
+                gameRef.current.keys.right = true;
+              }}
+              onPointerUp={(e) => {
+                e.preventDefault();
+                gameRef.current.keys.right = false;
+              }}
+              onPointerLeave={(e) => {
+                e.preventDefault();
+                gameRef.current.keys.right = false;
+              }}
+            >
+              <ArrowRight size={40} className="text-white" strokeWidth={3} />
+            </button>
           </div>
         )}
       </div>
