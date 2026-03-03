@@ -1,0 +1,5 @@
+{
+  "name": "Froggy Jump",
+  "description": "A classic vertical platformer game where you help a frog jump as high as possible.",
+  "requestFramePermissions": []
+}
